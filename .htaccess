@@ -1,0 +1,11 @@
+Options -Indexes
+RewriteEngine On
+
+# Serve existing static files/directories directly
+# (assets/, vendor/, api/, old PHP files at root)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route all other requests to the MVC entry point
+RewriteRule ^ public/index.php [QSA,L]
